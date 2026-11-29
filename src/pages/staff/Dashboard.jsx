@@ -73,7 +73,17 @@ export default function StaffDashboard() {
           <h1>Welcome back, {displayName}</h1>
           <p className="lede">Track your assigned interviews and stay on top of the next action.</p>
         </div>
-        <Link className="btn primary sm" to="/staff/interviews">View my interviews</Link>
+        <div className="flex flex-wrap gap-3">
+          <a
+            className="btn primary sm"
+            href="/api/staff/outreach/console"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Open outreach console
+          </a>
+          <Link className="btn line sm" to="/staff/interviews">View my interviews</Link>
+        </div>
       </section>
 
       <div className="db-stat-grid">
