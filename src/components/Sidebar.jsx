@@ -4,11 +4,33 @@ import { initial } from '../lib/format.js';
 import { track } from '../lib/analytics/track.js';
 import { cx, Wordmark } from './ui.jsx';
 
-function NavigationLink({ to, label, icon, end, badge, onNavigate }) {
-  const ctaId = to.startsWith('/app/opportunities') ? 'opportunities'
-    : to.startsWith('/app/resources') ? 'resources'
-      : to.startsWith('/app/creators') ? 'creators'
+function NavigationLink({ to, href, label, icon, end, badge, onNavigate }) {
+  const ctaId = to?.startsWith('/app/opportunities') ? 'opportunities'
+    : to?.startsWith('/app/resources') ? 'resources'
+      : to?.startsWith('/app/creators') ? 'creators'
         : null;
+  const content = (
+    <>
+      <span className="dashboard-sidebar-icon" aria-hidden="true">{icon}</span>
+      <span className="dashboard-sidebar-label">{label}</span>
+      {badge}
+    </>
+  );
+  if (href) {
+    return (
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        title={label}
+        aria-label={label}
+        onClick={onNavigate}
+        className="dashboard-sidebar-link"
+      >
+        {content}
+      </a>
+    );
+  }
   return (
     <NavLink
       to={to}
@@ -21,9 +43,7 @@ function NavigationLink({ to, label, icon, end, badge, onNavigate }) {
       }}
       className={({ isActive }) => cx('dashboard-sidebar-link', isActive && 'on')}
     >
-      <span className="dashboard-sidebar-icon" aria-hidden="true">{icon}</span>
-      <span className="dashboard-sidebar-label">{label}</span>
-      {badge}
+      {content}
     </NavLink>
   );
 }
@@ -146,7 +166,7 @@ export default function Sidebar({
         <nav>
           {links.map((link) => (
             <NavigationLink
-              key={link.to}
+              key={link.to || link.href}
               {...link}
               onNavigate={onClose}
             />

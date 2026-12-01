@@ -32,6 +32,7 @@ import TrainingUpdates from './pages/member/training/Updates.jsx';
 import CreatorDirectory from './pages/member/CreatorDirectory.jsx';
 import CreatorDirectoryProfile from './pages/member/CreatorDirectoryProfile.jsx';
 import Collaborations from './pages/member/Collaborations.jsx';
+import CreatorOutreach from './pages/member/Outreach.jsx';
 
 import AdminLayout from './components/AdminLayout.jsx';
 import StaffLayout from './components/StaffLayout.jsx';
@@ -90,6 +91,7 @@ export default function App() {
                 <Route path="creators/:id" element={<CreatorDirectoryProfile />} />
                 <Route element={<RequireRole roles={['creator']} />}>
                   <Route path="collaborations" element={<Collaborations />} />
+                  <Route path="outreach" element={<CreatorOutreach />} />
                 </Route>
                 <Route path="opportunities" element={<MemberOpportunities />} />
                 <Route path="opportunities/:id/interests" element={<BrandGigInterests />} />

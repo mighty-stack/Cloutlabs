@@ -292,6 +292,7 @@ function CreatorDashboard({ data, displayName }) {
           <Pill tone={STATUS.verified?.tone || 'ok'}>{STATUS.verified?.label || 'Verified'}</Pill>
           {data.profile?.cohort && <Pill tone="off">{data.profile.cohort}</Pill>}
           {data.standing && <Link className="db-standing-summary" to="/app/score"><LevelBadge level={data.standing.level} /><span>{SCORE_NAME}: {data.standing.score}</span></Link>}
+          <Link className="btn line sm" to="/app/outreach">Brand outreach</Link>
           <Link className="btn primary sm" to="/app/opportunities">Browse opportunities</Link>
         </div>
       </header>

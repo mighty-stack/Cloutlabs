@@ -52,6 +52,7 @@ export default function DashboardLayout({ user, admin = false, stats, onLogout, 
       { to: '/admin/admins', label: 'Admins', icon: 'AD' },
       { to: '/admin/notifications', label: 'Notifications', icon: 'NT' },
       { to: '/admin/creator-email', label: 'Email creators', icon: 'EM' },
+      { href: '/api/staff/outreach/console', label: 'Outreach engine', icon: 'OE' },
     ]
     : user?.role === 'staff'
       ? [
@@ -59,6 +60,7 @@ export default function DashboardLayout({ user, admin = false, stats, onLogout, 
         { to: '/staff/interviews', label: 'My interviews', icon: 'IV' },
         { to: '/staff/settings', label: 'Settings', icon: 'ST' },
         { to: '/staff/notifications', label: 'Notifications', icon: 'NT' },
+        { href: '/api/staff/outreach/console', label: 'Outreach engine', icon: 'OE' },
       ]
       : [
         { to: '/app', label: 'Overview', icon: 'OV', end: true },
@@ -78,6 +80,7 @@ export default function DashboardLayout({ user, admin = false, stats, onLogout, 
         ...(user?.role === 'creator' ? [{ to: '/app/training', label: 'Training', icon: 'TR' }] : []),
         ...(user?.role === 'creator' ? [{ to: '/app/webinars', label: 'Webinars', icon: 'WB' }] : []),
         ...(user?.role === 'creator' ? [{ to: '/app/score', label: 'My Score', icon: 'SC' }] : []),
+        ...(user?.role === 'creator' ? [{ to: '/app/outreach', label: 'Brand outreach', icon: 'OE' }] : []),
         { to: '/app/notifications', label: 'Notifications', icon: 'NT' },
         { to: '/app/about', label: 'About CloutLabs', icon: 'AB' },
       ]);
